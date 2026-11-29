@@ -2,7 +2,7 @@
 
 LapangKita adalah aplikasi pemesanan fasilitas olahraga dan ruang meeting: pengguna memilih lapangan atau ruang, memesan slot per jam pada tanggal tertentu, lalu menunggu konfirmasi admin. Halaman publik menampilkan landing page dan jadwal fasilitas; untuk memesan, pengguna masuk ke akun. Setiap booking dijaga oleh transaksi database dan row lock sehingga dua orang tidak bisa mengambil slot yang sama, sementara setiap perubahan status dikirim lewat email antrean.
 
-**Live demo:** _(isi URL Render setelah deploy, mis. `https://lapangkita.onrender.com`)_
+**Live demo:** https://lapangkita.onrender.com
 **Akun demo:** `admin@lapangkita.test` / `password` (admin) · `user@lapangkita.test` / `password` (user)
 
 ## Screenshot
@@ -38,7 +38,7 @@ Screenshot diambil pada viewport desktop 1280px.
 
 ## Stack
 
-Laravel 13 · Inertia 3 + React 19 (TypeScript) · Wayfinder · shadcn/ui · Tailwind CSS 4 · SQLite (development) / Neon PostgreSQL (production) · Brevo SMTP (production) · queue driver `database`.
+Laravel 13 · Inertia 3 + React 19 (TypeScript) · Wayfinder · shadcn/ui · Tailwind CSS 4 · SQLite (development) / Neon PostgreSQL (production) · Brevo API/SMTP (production) · queue driver `database`.
 
 ## Menjalankan Lokal
 
@@ -96,18 +96,22 @@ Test mencakup anti double-booking (termasuk kasus menempel di ujung), aturan jam
 | `APP_LOCALE` / `APP_TIMEZONE` | `id` / `Asia/Jakarta` |
 | `DB_CONNECTION` / `DATABASE_URL` | `pgsql` / connection string Neon |
 | `QUEUE_CONNECTION` | `database` |
-| `MAIL_MAILER` / `MAIL_HOST` / `MAIL_PORT` | `smtp` / `smtp-relay.brevo.com` / `587` |
-| `MAIL_USERNAME` / `MAIL_PASSWORD` | login SMTP Brevo / SMTP key Brevo |
-| `MAIL_FROM_ADDRESS` / `MAIL_FROM_NAME` | alamat ter-validasi / `LapangKita` |
+| `MAIL_MAILER` | `brevo` (transport API) atau `smtp` bila memakai SMTP relay |
+| `BREVO_API_KEY` | API key Brevo untuk transport `brevo` |
+| `MAIL_HOST` / `MAIL_PORT` / `MAIL_USERNAME` / `MAIL_PASSWORD` | hanya bila memakai `MAIL_MAILER=smtp` |
+| `MAIL_FROM_ADDRESS` / `MAIL_FROM_NAME` | alamat ter-validasi di Brevo / `LapangKita` |
+| `CACHE_STORE` | `file` pada deployment ini (Neon pooler + transaksi cache database tidak stabil) |
 
 Container Docker memakai NGINX + PHP-FPM dengan `pdo_pgsql`, listen ke `$PORT`, membangun asset di stage terpisah, dan Supervisor menjalankan NGINX, PHP-FPM, serta `queue:work --sleep=3 --tries=3`. Startup menjalankan migrasi dan seeder idempoten sebelum aplikasi menerima request.
+
+Production saat ini memakai koneksi **direct** Neon (bukan pooler) dan transport email **Brevo API** (`App\Mail\Transport\BrevoApiTransport`) karena SMTP key belum tersedia saat deploy. Keduanya tetap kompatibel dengan konfigurasi SMTP/PRD bila kredensial SMTP ditambahkan nanti.
 
 ### Batasan free tier
 
 - Render free tier akan tidur setelah tidak ada traffic. Queue worker ikut tidur, sehingga email bisa tertunda sampai service dibangunkan.
 - Neon free tier bisa autosuspend; request pertama setelah idle terasa lebih lambat (cold start).
 - Brevo free tier dibatasi 300 email/hari.
-- Email development memakai `MAIL_MAILER=log`; email produksi baru dikirim lewat Brevo setelah env produksi diisi.
+- Email development memakai `MAIL_MAILER=log`; production memakai transport Brevo API (`MAIL_MAILER=brevo` + `BREVO_API_KEY`). SMTP tetap bisa dipakai dengan mengganti env mailer.
 
 ## Kredit Foto
 
