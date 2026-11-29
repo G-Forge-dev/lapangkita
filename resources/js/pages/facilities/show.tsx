@@ -47,7 +47,7 @@ type Props = {
 };
 
 const slotStyles: Record<ScheduleBooking['status'], string> = {
-    confirmed: 'border-ink/15 bg-sage text-ink',
+    confirmed: 'border-court/20 bg-court/10 text-ink',
     pending: 'border-clay/40 bg-clay/10 text-ink',
 };
 
@@ -251,7 +251,10 @@ function GuestBookingCta({ date }: { date: string }) {
                 </div>
 
                 <div className="mt-4 flex flex-col gap-2">
-                    <Button asChild className="bg-paper text-ink hover:bg-sage">
+                    <Button
+                        asChild
+                        className="bg-paper text-ink hover:bg-ink hover:text-paper"
+                    >
                         <Link href={login()}>
                             Masuk
                             <ArrowRight />
@@ -449,7 +452,7 @@ export default function FacilityShow({
                                     Menunggu
                                 </span>
                                 <span className="flex items-center gap-1.5">
-                                    <span className="size-2.5 bg-sage" />
+                                    <span className="size-2.5 border border-court/30 bg-court/10" />
                                     Dikonfirmasi
                                 </span>
                                 <span className="flex items-center gap-1.5">

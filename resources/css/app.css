@@ -9,18 +9,17 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+        'Archivo', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display:
-        'Archivo', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+        'Archivo', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
     --color-ink: #11110f;
     --color-paper: #f4f0e6;
     --color-court: #1f3bff;
     --color-court-light: #8b9dff;
     --color-clay: #ff5a36;
-    --color-sage: #dbe2d3;
     --color-smoke: #6b685f;
 
     --radius-lg: var(--radius);
@@ -86,7 +85,7 @@
     --muted-foreground: #666258;
     --accent: #e6e9ff;
     --accent-foreground: #11110f;
-    --destructive: #c93b21;
+    --destructive: #a92e17;
     --destructive-foreground: #f8f5ed;
     --border: #d8d1c2;
     --input: #d8d1c2;

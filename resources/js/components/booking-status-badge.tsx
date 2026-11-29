@@ -10,7 +10,10 @@ export default function BookingStatusBadge({
     const meta = statusMeta[status];
 
     return (
-        <Badge variant="outline" className={meta.className}>
+        <Badge
+            variant="outline"
+            className={`${meta.className} text-[10px] font-bold tracking-[0.08em] uppercase`}
+        >
             {meta.label}
         </Badge>
     );

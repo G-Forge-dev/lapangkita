@@ -120,7 +120,7 @@ export default function FacilitiesIndex({
 
                                     <div className="mt-auto flex items-center justify-between border-t border-ink/10 pt-4">
                                         <span className="flex items-center gap-1.5 text-xs text-smoke">
-                                            <span className="size-1.5 rounded-full bg-emerald-500" />
+                                            <span className="size-1.5 rounded-full bg-court" />
                                             Aktif · WIB
                                         </span>
                                         <span className="flex items-center gap-1.5 text-xs font-semibold text-ink">

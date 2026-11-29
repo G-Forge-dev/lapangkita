@@ -145,7 +145,7 @@ export default function Home({ facilities }: { facilities: Facility[] }) {
                             <Button
                                 asChild
                                 size="lg"
-                                className="bg-paper text-ink hover:bg-sage"
+                                className="bg-paper text-ink hover:bg-ink hover:text-paper"
                             >
                                 <Link href={facilitiesIndex()}>
                                     Cari lapangan
@@ -353,7 +353,7 @@ export default function Home({ facilities }: { facilities: Facility[] }) {
                                 <div
                                     className={
                                         status === 'confirmed'
-                                            ? 'border border-ink/10 bg-sage/70 px-3 py-2 text-sm font-medium'
+                                            ? 'border border-court/20 bg-court/10 px-3 py-2 text-sm font-medium'
                                             : status === 'pending'
                                               ? 'border border-clay/30 bg-clay/10 px-3 py-2 text-sm font-medium'
                                               : 'border border-dashed border-ink/15 px-3 py-2 text-sm text-smoke'
@@ -403,7 +403,7 @@ export default function Home({ facilities }: { facilities: Facility[] }) {
                 </div>
             </section>
 
-            <section className="border-y border-ink/15 bg-sage/50">
+            <section className="border-y border-ink/15 bg-court/[0.06]">
                 <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
                     <p className="max-w-3xl font-display text-3xl leading-tight font-extrabold tracking-[-0.03em] md:text-4xl">
                         Untuk tim futsal, komunitas basket, dan rapat yang tidak
