@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn, toUrl } from '@/lib/utils';
-import { edit as editAppearance } from '@/routes/appearance';
 import { edit } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
 import type { NavItem } from '@/types';
@@ -18,11 +17,6 @@ const sidebarNavItems: NavItem[] = [
     {
         title: 'Keamanan',
         href: editSecurity(),
-        icon: null,
-    },
-    {
-        title: 'Tampilan',
-        href: editAppearance(),
         icon: null,
     },
 ];

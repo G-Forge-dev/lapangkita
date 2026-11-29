@@ -37,5 +37,5 @@ void createInertiaApp({
     },
 });
 
-// This will set light / dark mode on load...
+// LapangKita is light-only: remove any stale dark-mode class on load.
 initializeTheme();
