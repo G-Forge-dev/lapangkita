@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
+use App\Mail\Transport\BrevoApiTransport;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -27,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
         if (app()->isProduction()) {
             URL::forceScheme('https');
         }
+
+        Mail::extend('brevo', fn (): BrevoApiTransport => new BrevoApiTransport(
+            (string) config('services.brevo.key'),
+        ));
 
         $this->configureDefaults();
     }
