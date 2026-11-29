@@ -1,14 +1,5 @@
 import { Head, Link, router } from '@inertiajs/react';
-import {
-    Building2,
-    CalendarCheck2,
-    CalendarClock,
-    Check,
-    Clock,
-    Plus,
-    Trash2,
-    X,
-} from 'lucide-react';
+import { CalendarClock, Check, Clock, Plus, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import BookingStatusBadge from '@/components/booking-status-badge';
 import { Badge } from '@/components/ui/badge';
@@ -107,85 +98,72 @@ export default function AdminDashboard({
         <>
             <Head title="Dashboard Admin" />
 
-            <div className="flex flex-col gap-6 p-4 md:p-6">
-                <div>
-                    <h1 className="text-2xl font-semibold tracking-tight">
-                        Dashboard Admin
-                    </h1>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                        Kelola booking dan fasilitas LapangKita.
-                    </p>
+            <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 md:p-6">
+                <div className="bg-ink p-6 text-paper sm:p-8">
+                    <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                        <div>
+                            <h1 className="font-display text-[clamp(2.4rem,4vw,3.6rem)] leading-none font-extrabold tracking-[-0.04em]">
+                                Dashboard Admin
+                            </h1>
+                            <p className="mt-3 max-w-xl text-sm leading-6 text-paper/60">
+                                Pantau antrean konfirmasi, seluruh booking, dan
+                                fasilitas LapangKita dari satu tempat.
+                            </p>
+                        </div>
+                        <span className="w-fit border border-paper/20 px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-paper/70 uppercase">
+                            Pusat operasi
+                        </span>
+                    </div>
+
+                    <div className="mt-8 grid grid-cols-3 divide-x divide-paper/15 border-t border-paper/15 pt-6">
+                        <div className="pr-4">
+                            <p className="font-display text-4xl font-extrabold text-clay sm:text-5xl">
+                                {pending.length}
+                            </p>
+                            <p className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-paper/55 uppercase sm:text-xs">
+                                Menunggu
+                            </p>
+                        </div>
+                        <div className="px-4">
+                            <p className="font-display text-4xl font-extrabold text-sage sm:text-5xl">
+                                {confirmedCount}
+                            </p>
+                            <p className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-paper/55 uppercase sm:text-xs">
+                                Dikonfirmasi
+                            </p>
+                        </div>
+                        <div className="pl-4">
+                            <p className="font-display text-4xl font-extrabold text-paper sm:text-5xl">
+                                {facilities.length}
+                            </p>
+                            <p className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-paper/55 uppercase sm:text-xs">
+                                Fasilitas
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-3">
-                    <Card className="gap-2 py-4">
-                        <CardContent className="flex items-center gap-3 px-4">
-                            <div className="flex size-10 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">
-                                <Clock className="size-5" />
-                            </div>
-                            <div>
-                                <p className="text-2xl font-semibold">
-                                    {pending.length}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                    Menunggu konfirmasi
-                                </p>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card className="gap-2 py-4">
-                        <CardContent className="flex items-center gap-3 px-4">
-                            <div className="flex size-10 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-                                <CalendarCheck2 className="size-5" />
-                            </div>
-                            <div>
-                                <p className="text-2xl font-semibold">
-                                    {confirmedCount}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                    Booking dikonfirmasi
-                                </p>
-                            </div>
-                        </CardContent>
-                    </Card>
-                    <Card className="gap-2 py-4">
-                        <CardContent className="flex items-center gap-3 px-4">
-                            <div className="flex size-10 items-center justify-center rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
-                                <Building2 className="size-5" />
-                            </div>
-                            <div>
-                                <p className="text-2xl font-semibold">
-                                    {facilities.length}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                    Fasilitas
-                                </p>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </div>
-
-                <Card className="gap-4 py-5">
-                    <CardHeader className="px-5">
-                        <CardTitle className="flex items-center gap-2 text-base">
+                <Card className="gap-4 rounded-none border-ink/15 py-0">
+                    <CardHeader className="border-b border-ink/10 px-5 py-5">
+                        <CardTitle className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-[-0.03em]">
                             <Clock className="size-4 text-amber-600" />
                             Menunggu Konfirmasi
                         </CardTitle>
-                        <CardDescription>
+                        <CardDescription className="text-sm text-smoke">
                             Booking di bawah ini menunggu konfirmasi admin.
                             Konfirmasi atau batalkan.
                         </CardDescription>
                     </CardHeader>
-                    <CardContent className="space-y-3 px-5">
+                    <CardContent className="space-y-3 px-5 py-5">
                         {pending.length === 0 ? (
-                            <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+                            <p className="border border-dashed border-ink/20 p-6 text-center text-sm text-smoke">
                                 Tidak ada booking yang menunggu konfirmasi.
                             </p>
                         ) : (
                             pending.map((booking) => (
                                 <div
                                     key={booking.id}
-                                    className="flex flex-col gap-3 rounded-lg border p-3 lg:flex-row lg:items-center lg:justify-between"
+                                    className="flex flex-col gap-3 border border-ink/15 p-4 lg:flex-row lg:items-center lg:justify-between"
                                 >
                                     <div className="min-w-0 space-y-1.5">
                                         <div className="flex flex-wrap items-center gap-2">
@@ -196,14 +174,14 @@ export default function AdminDashboard({
                                                 {booking.facility?.type}
                                             </Badge>
                                         </div>
-                                        <p className="text-sm text-muted-foreground">
+                                        <p className="text-sm text-smoke">
                                             {booking.user?.name} ·{' '}
                                             {formatDate(booking.date)} ·{' '}
                                             {formatHour(booking.start_hour)}–
                                             {formatHour(booking.end_hour)} WIB
                                         </p>
                                         {booking.notes && (
-                                            <p className="text-sm text-muted-foreground">
+                                            <p className="text-sm text-smoke">
                                                 Catatan: {booking.notes}
                                             </p>
                                         )}
@@ -236,14 +214,14 @@ export default function AdminDashboard({
                     </CardContent>
                 </Card>
 
-                <Card className="gap-4 py-5">
+                <Card className="gap-4 rounded-none border-ink/15 py-0">
                     <CardHeader className="gap-3 px-5">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <CardTitle className="text-base">
+                                <CardTitle className="font-display text-2xl font-extrabold tracking-[-0.03em]">
                                     Semua Booking
                                 </CardTitle>
-                                <CardDescription>
+                                <CardDescription className="text-sm text-smoke">
                                     Riwayat seluruh booking pengguna.
                                 </CardDescription>
                             </div>
@@ -271,17 +249,17 @@ export default function AdminDashboard({
                             </Select>
                         </div>
                     </CardHeader>
-                    <CardContent className="px-5">
+                    <CardContent className="px-5 py-5">
                         {bookings.length === 0 ? (
-                            <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+                            <p className="border border-dashed border-ink/20 p-6 text-center text-sm text-smoke">
                                 Belum ada booking dengan status ini.
                             </p>
                         ) : (
-                            <div className="divide-y rounded-lg border">
+                            <div className="divide-y border border-ink/15">
                                 {bookings.map((booking) => (
                                     <div
                                         key={booking.id}
-                                        className="flex flex-col gap-3 p-3 lg:flex-row lg:items-center lg:justify-between"
+                                        className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between"
                                     >
                                         <div className="min-w-0">
                                             <div className="flex flex-wrap items-center gap-2">
@@ -292,7 +270,7 @@ export default function AdminDashboard({
                                                     status={booking.status}
                                                 />
                                             </div>
-                                            <p className="mt-1 text-sm text-muted-foreground">
+                                            <p className="mt-1 text-sm text-smoke">
                                                 {booking.user?.name} ·{' '}
                                                 {formatDate(booking.date)} ·{' '}
                                                 {formatHour(booking.start_hour)}
@@ -332,14 +310,14 @@ export default function AdminDashboard({
                     </CardContent>
                 </Card>
 
-                <Card className="gap-4 py-5">
+                <Card className="gap-4 rounded-none border-ink/15 py-0">
                     <CardHeader className="gap-3 px-5">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <CardTitle className="text-base">
+                                <CardTitle className="font-display text-2xl font-extrabold tracking-[-0.03em]">
                                     Fasilitas
                                 </CardTitle>
-                                <CardDescription>
+                                <CardDescription className="text-sm text-smoke">
                                     Tambah, ubah, atau hapus fasilitas.
                                 </CardDescription>
                             </div>
@@ -351,13 +329,13 @@ export default function AdminDashboard({
                             </Button>
                         </div>
                     </CardHeader>
-                    <CardContent className="px-5">
+                    <CardContent className="px-5 py-5">
                         {facilities.length === 0 ? (
-                            <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+                            <p className="border border-dashed border-ink/20 p-6 text-center text-sm text-smoke">
                                 Belum ada fasilitas.
                             </p>
                         ) : (
-                            <div className="divide-y rounded-lg border">
+                            <div className="divide-y border border-ink/15">
                                 {facilities.map((facility) => {
                                     const hasFutureBookings =
                                         (facility.future_bookings_count ?? 0) >
@@ -366,7 +344,7 @@ export default function AdminDashboard({
                                     return (
                                         <div
                                             key={facility.id}
-                                            className="flex flex-col gap-3 p-3 lg:flex-row lg:items-center lg:justify-between"
+                                            className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between"
                                         >
                                             <div className="min-w-0">
                                                 <div className="flex flex-wrap items-center gap-2">
@@ -389,7 +367,7 @@ export default function AdminDashboard({
                                                             : 'Nonaktif'}
                                                     </Badge>
                                                 </div>
-                                                <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                                                <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-smoke">
                                                     <span className="flex items-center gap-1.5">
                                                         <CalendarClock className="size-4" />
                                                         {formatHour(

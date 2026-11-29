@@ -51,7 +51,7 @@ export default function ManagePasskeys(props: Props) {
                 description="Kelola passkey untuk masuk tanpa kata sandi"
             />
 
-            <div className="overflow-hidden rounded-lg border border-border">
+            <div className="overflow-hidden border border-ink/15">
                 {passkeys.length > 0 ? (
                     passkeys.map((passkey) => (
                         <PasskeyItem

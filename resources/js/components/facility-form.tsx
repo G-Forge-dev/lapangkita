@@ -56,10 +56,10 @@ export default function FacilityForm({ url, method, facility }: Props) {
         <form onSubmit={submit} className="max-w-2xl">
             <Card className="gap-4 py-5">
                 <CardHeader className="px-5">
-                    <CardTitle className="text-base">
+                    <CardTitle className="font-display text-2xl font-extrabold tracking-[-0.03em]">
                         Informasi fasilitas
                     </CardTitle>
-                    <CardDescription>
+                    <CardDescription className="text-sm text-smoke">
                         Jam buka dan tutup menentukan slot yang bisa dipesan.
                     </CardDescription>
                 </CardHeader>

@@ -19,10 +19,10 @@ export default function EditFacility({ facility }: { facility: Facility }) {
                         <ArrowLeft className="size-4" />
                         Kembali ke dashboard
                     </Link>
-                    <h1 className="text-2xl font-semibold tracking-tight">
+                    <h1 className="font-display text-4xl font-extrabold tracking-[-0.04em]">
                         Ubah fasilitas
                     </h1>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="mt-1 text-sm text-smoke">
                         Perbarui informasi {facility.name}.
                     </p>
                 </div>
