@@ -81,6 +81,8 @@ npm run check          # format + lint + type check frontend
 
 Test mencakup anti double-booking (termasuk kasus menempel di ujung), aturan jam, pembebasan slot setelah cancel, otorisasi role, transisi status, queue email, guard hapus fasilitas, dan halaman Inertia utama.
 
+Pengujian otomatis end-to-end memakai Playwright — 12 test case UI untuk fitur auth, fasilitas & jadwal, booking, dan admin — ada di `tests/e2e` dengan rancangan test case lengkap di `docs/test-cases.md`. Jalankan dengan `npm run test:e2e`; petunjuk lengkap ada di `tests/e2e/README.md`.
+
 ## Deploy: Render + Neon + Brevo
 
 1. Push repo ke GitHub, lalu buat Web Service di Render dari `render.yaml` (runtime Docker, region Singapore, free plan). `render.yaml` juga bisa diimpor lewat Blueprint.
